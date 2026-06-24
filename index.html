@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연산·실리콘·주권 — AI 반도체 지정학 브리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d141b;          /* base background, deep slate ink */
+  --ink-2:#121b24;        /* panel */
+  --ink-3:#18232e;        /* raised panel */
+  --line:#243240;         /* hairline */
+  --line-soft:#1c2731;
+  --fg:#e9eef3;           /* primary text */
+  --fg-mute:#8997a6;      /* muted */
+  --fg-dim:#5d6b78;       /* dim */
+  --west:#5ba8d4;         /* US / West bloc — steel blue */
+  --west-deep:#2d6f99;
+  --china:#e0834d;        /* China bloc — amber-clay */
+  --china-deep:#a85a2e;
+  --korea:#3fb28e;        /* Korea pivot — teal-green */
+  --korea-deep:#2a7d63;
+  --warn:#d4b15b;         /* signal / caution */
+  --disp:'Space Grotesk',sans-serif;
+  --mono:'Space Mono',monospace;
+  --body:'Noto Sans KR','Space Grotesk',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--fg);
+  font-family:var(--body);
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-.01em;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#0e161e 0%,var(--ink) 100%);
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(8px);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--fg-mute);text-transform:uppercase}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--korea);box-shadow:0 0 12px var(--korea);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.brand b{color:var(--fg);font-weight:700}
+.statusline{font-family:var(--mono);font-size:11px;color:var(--fg-dim);letter-spacing:.04em}
+.statusline .live{color:var(--korea)}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 48px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--korea);margin-bottom:22px}
+.hero h1{
+  font-family:var(--disp);font-weight:700;line-height:1.04;letter-spacing:-.03em;
+  font-size:clamp(34px,6vw,68px);color:var(--fg);margin-bottom:6px;
+}
+.hero h1 .split{color:var(--fg-dim)}
+.hero .ko-sub{font-size:clamp(17px,2.4vw,22px);color:var(--fg-mute);font-weight:300;max-width:620px;margin-top:20px}
+.hero .ko-sub b{color:var(--fg);font-weight:500}
+/* signature: two diverging fields behind hero */
+.bifield{position:absolute;inset:0;z-index:1;opacity:.5}
+.bifield::before,.bifield::after{content:"";position:absolute;top:-40%;width:60%;height:180%;filter:blur(60px)}
+.bifield::before{left:-10%;background:radial-gradient(ellipse at center,rgba(91,168,212,.28),transparent 60%);transform:skewX(-12deg)}
+.bifield::after{right:-10%;background:radial-gradient(ellipse at center,rgba(224,131,77,.24),transparent 60%);transform:skewX(12deg)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}
+.hero-meta div{font-family:var(--mono);font-size:12px;color:var(--fg-dim);letter-spacing:.03em}
+.hero-meta b{display:block;font-size:24px;color:var(--fg);font-weight:700;letter-spacing:-.02em;margin-bottom:2px}
+.hero-meta .c-west b{color:var(--west)} .hero-meta .c-china b{color:var(--china)} .hero-meta .c-korea b{color:var(--korea)}
+
+/* ---------- nav tabs ---------- */
+.modnav{position:sticky;top:60px;z-index:40;background:var(--ink);border-bottom:1px solid var(--line)}
+.modnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.modnav .wrap::-webkit-scrollbar{display:none}
+.tabbtn{
+  flex:0 0 auto;background:none;border:none;cursor:pointer;color:var(--fg-dim);
+  font-family:var(--body);font-size:14px;font-weight:500;padding:16px 14px;
+  border-bottom:2px solid transparent;display:flex;align-items:center;gap:9px;white-space:nowrap;
+  transition:color .18s;
+}
+.tabbtn .n{font-family:var(--mono);font-size:11px;color:var(--fg-dim);transition:color .18s}
+.tabbtn:hover{color:var(--fg-mute)}
+.tabbtn[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--korea)}
+.tabbtn[aria-selected="true"] .n{color:var(--korea)}
+.tabbtn:focus-visible{outline:2px solid var(--korea);outline-offset:-2px;border-radius:3px}
+
+/* ---------- panels ---------- */
+.panel{display:none;padding:56px 0 80px;animation:fade .4s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mod-head{margin-bottom:38px;max-width:760px}
+.mod-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--korea);margin-bottom:14px}
+.mod-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;line-height:1.12;margin-bottom:16px}
+.mod-head p{color:var(--fg-mute);font-size:17px;font-weight:300}
+.mod-head p b{color:var(--fg);font-weight:500}
+
+h3{font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:38px 0 14px;color:var(--fg)}
+h3:first-of-type{margin-top:0}
+p.body{color:var(--fg-mute);margin-bottom:14px;font-weight:300;max-width:780px}
+p.body b{color:var(--fg);font-weight:500}
+.lead-in{color:var(--korea);font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+
+/* cards */
+.cards{display:grid;gap:16px;margin:22px 0}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h4{font-family:var(--disp);font-size:16px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card p{font-size:14.5px;color:var(--fg-mute);font-weight:300}
+.card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:4px;text-transform:uppercase}
+.t-west{background:rgba(91,168,212,.14);color:var(--west)}
+.t-china{background:rgba(224,131,77,.14);color:var(--china)}
+.t-korea{background:rgba(63,178,142,.14);color:var(--korea)}
+
+/* key-insight callout */
+.insight{border-left:2px solid var(--korea);background:var(--ink-2);padding:18px 22px;border-radius:0 10px 10px 0;margin:24px 0}
+.insight .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--korea);margin-bottom:7px}
+.insight p{color:var(--fg);font-size:15.5px;font-weight:400}
+.insight.china{border-color:var(--china)} .insight.china .lbl{color:var(--china)}
+.insight.west{border-color:var(--west)} .insight.west .lbl{color:var(--west)}
+
+/* ---------- chokepoint map (signature) ---------- */
+.mapwrap{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:26px 20px 22px;margin:26px 0}
+.maptitle{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-dim);margin-bottom:20px;text-align:center}
+.pipeline{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.stage{flex:1 1 0;min-width:118px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
+.stage:not(:last-child)::after{content:"›";position:absolute;right:-7px;top:34px;color:var(--fg-dim);font-size:22px;z-index:2}
+.node{
+  width:100%;background:var(--ink-3);border:1px solid var(--line);border-radius:9px;
+  padding:14px 8px;cursor:pointer;transition:.18s;margin:0 5px;
+}
+.node:hover{border-color:var(--fg-dim);transform:translateY(-2px)}
+.node[aria-pressed="true"]{border-color:var(--korea);background:#16252b;box-shadow:0 0 0 1px var(--korea)}
+.node .icon{font-size:22px;line-height:1;margin-bottom:8px}
+.node .name{font-size:13px;font-weight:500;color:var(--fg);line-height:1.3}
+.node .holder{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;margin-top:7px;color:var(--fg-dim);text-transform:uppercase}
+.choke{margin-top:9px;height:5px;border-radius:3px;background:var(--line)}
+.choke.hi{background:linear-gradient(90deg,var(--west),var(--west-deep))}
+.choke.mid{background:linear-gradient(90deg,var(--warn),#9a7f30)}
+.choke.lo{background:linear-gradient(90deg,var(--china),var(--china-deep))}
+.mapdetail{margin-top:22px;border-top:1px solid var(--line);padding-top:20px;min-height:96px}
+.mapdetail .dh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mapdetail .dh .name{font-family:var(--disp);font-size:18px;font-weight:600}
+.mapdetail .dh .chip{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:5px;text-transform:uppercase}
+.mapdetail p{color:var(--fg-mute);font-size:14.5px;font-weight:300}
+.mapdetail p b{color:var(--fg);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--fg-dim);letter-spacing:.04em}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:18px;height:5px;border-radius:3px;display:inline-block}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;margin:28px 0;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 26px 22px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--korea)}
+.tl-item.reverse::before{border-color:var(--china)}
+.tl-item .date{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--korea);margin-bottom:4px}
+.tl-item.reverse .date{color:var(--china)}
+.tl-item .ti{font-weight:500;color:var(--fg);font-size:15.5px;margin-bottom:3px}
+.tl-item .td{color:var(--fg-mute);font-size:14px;font-weight:300}
+
+/* scenario toggle */
+.scenario{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:24px;margin:26px 0}
+.sc-toggle{display:flex;gap:8px;margin-bottom:18px;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px}
+.sc-toggle button{flex:1;background:none;border:none;color:var(--fg-mute);font-family:var(--body);font-weight:500;font-size:14px;padding:10px;border-radius:6px;cursor:pointer;transition:.18s}
+.sc-toggle button[aria-selected="true"]{background:var(--ink-3);color:var(--fg)}
+.sc-toggle button.tight[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--west)}
+.sc-toggle button.loose[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--china)}
+.sc-body{font-size:15px;color:var(--fg-mute);font-weight:300}
+.sc-body b{color:var(--fg);font-weight:500}
+.sc-body ul{list-style:none;margin-top:10px}
+.sc-body li{padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--line-soft)}
+.sc-body li::before{content:"→";position:absolute;left:0;color:var(--fg-dim)}
+
+/* model leaderboard */
+.lb{margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lb-row{display:grid;grid-template-columns:34px 1.4fr 1fr 0.9fr 1.2fr;gap:8px;align-items:center;padding:13px 16px;border-top:1px solid var(--line-soft);font-size:14px}
+.lb-row.head{background:var(--ink-2);border-top:none;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-dim)}
+.lb-row .rk{font-family:var(--mono);color:var(--fg-dim);font-size:13px}
+.lb-row .lab{font-weight:500;color:var(--fg)}
+.lb-row .lab small{display:block;color:var(--fg-dim);font-weight:400;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em}
+.lb-row .mk{font-size:13px;color:var(--fg-mute)}
+.lb-row .px{font-family:var(--mono);font-size:13px;color:var(--korea)}
+.lb-row .nt{font-size:12.5px;color:var(--fg-mute);font-weight:300}
+.lb-row .flag{display:inline-block;font-size:11px;font-family:var(--mono);padding:1px 6px;border-radius:4px;background:rgba(224,131,77,.13);color:var(--china);margin-right:6px}
+
+/* checklist */
+.checklist{margin:22px 0}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;cursor:pointer;transition:.16s}
+.chk:hover{border-color:var(--fg-dim)}
+.chk .box{flex:0 0 22px;width:22px;height:22px;border:1.5px solid var(--fg-dim);border-radius:6px;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:.16s;font-size:13px;color:var(--ink);font-weight:700}
+.chk[data-on="1"] .box{background:var(--korea);border-color:var(--korea)}
+.chk[data-on="1"] .box::after{content:"✓"}
+.chk .txt{flex:1}
+.chk .txt .q{font-weight:500;color:var(--fg);font-size:15px;margin-bottom:3px}
+.chk[data-on="1"] .txt .q{color:var(--fg-mute)}
+.chk .txt .a{font-size:13.5px;color:var(--fg-dim);font-weight:300;display:none}
+.chk[data-on="1"] .txt .a{display:block;color:var(--korea)}
+.progress{font-family:var(--mono);font-size:12px;color:var(--fg-mute);margin:10px 0 18px;letter-spacing:.04em}
+.progress b{color:var(--korea)}
+.progbar{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.progbar i{display:block;height:100%;background:var(--korea);width:0;transition:width .35s}
+
+/* glossary */
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.gloss dl{background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:18px}
+.gloss dt{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--fg);margin-bottom:5px}
+.gloss dt span{font-family:var(--mono);font-size:11px;color:var(--fg-dim);font-weight:400;margin-left:6px}
+.gloss dd{font-size:13.5px;color:var(--fg-mute);font-weight:300}
+
+/* footer note */
+.foot{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--fg-dim);font-size:12.5px;font-family:var(--mono);letter-spacing:.02em;line-height:1.9}
+.foot b{color:var(--fg-mute)}
+
+@media (max-width:760px){
+  .cols-2,.cols-3,.gloss{grid-template-columns:1fr}
+  .lb-row{grid-template-columns:24px 1.3fr 1fr;font-size:13px}
+  .lb-row .mk,.lb-row.head .mk{display:none}
+  .hero{padding:48px 0 36px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span><span><b>SILICON</b> / SOVEREIGNTY</span></div>
+    <div class="statusline">기준일 <span class="live">2026.06</span> · 변동성 높음 — 정책 수시 갱신</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bifield"></div>
+  <div class="wrap">
+    <div class="eyebrow">처음부터 쌓는 학습 · AI 반도체 지정학</div>
+    <h1>연산은 권력이다.<br><span class="split">실리콘은 그 권력의 길목이다.</span></h1>
+    <p class="ko-sub">AI 시대의 패권 다툼은 알고리즘이 아니라 <b>칩·장비·메모리라는 물리적 공급망</b>에서 벌어집니다. 미국의 수출규제, 중국의 오픈웨이트 반격, 그리고 그 사이에서 길목을 쥔 한국 — 다섯 모듈로 구조를 잡아드립니다.</p>
+    <div class="hero-meta">
+      <div class="c-west"><b>21–49×</b>미국이 보유한 가용 AI 연산 우위 추정치</div>
+      <div class="c-china"><b>4 / 5</b>오픈웨이트 상위 5위 중 중국 모델 수</div>
+      <div class="c-korea"><b>~58%</b>SK하이닉스 HBM 점유율 (1Q26)</div>
+    </div>
+  </div>
+</section>
+
+<nav class="modnav" aria-label="학습 모듈">
+  <div class="wrap" role="tablist">
+    <button class="tabbtn" role="tab" aria-selected="true"  data-tab="m0"><span class="n">00</span>핵심 질문</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-tab="m1"><span class="n">01</span>왜 연산이 권력인가</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-tab="m2"><span class="n">02</span>수출규제의 논리</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-tab="m3"><span class="n">03</span>중국의 반격</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-tab="m4"><span class="n">04</span>오픈웨이트의 무기화</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-tab="m5"><span class="n">05</span>한국·투자 렌즈</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-tab="m6"><span class="n">▢</span>체크 &amp; 용어</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===== MODULE 0 ===== -->
+<section class="panel active" id="m0" role="tabpanel">
+  <div class="mod-head">
+    <div class="mod-kicker">Module 00 — 왜 이 주제인가</div>
+    <h2>한 문장으로: 누가 '생각하는 기계'를 만들 수 있느냐의 싸움</h2>
+    <p>AI 모델을 훈련하려면 막대한 <b>연산(compute)</b>이 필요하고, 연산은 소수의 첨단 칩에서 나옵니다. 그 칩을 만드는 공급망에는 <b>한 나라가 독점한 길목</b>이 여럿 있습니다. 미국은 이 길목을 잠가 중국의 AI 속도를 늦추려 하고, 중국은 우회로를 뚫으며 <b>오픈웨이트 모델</b>로 판을 흔듭니다.</p>
+  </div>
+
+  <div class="insight">
+    <div class="lbl">이 자료를 다 보면 답할 수 있는 것</div>
+    <p>① 왜 'GPU 몇 장'이 국가안보 사안이 되었나 · ② 2026년 들어 규제가 왜 갑자기 느슨해졌다 조여졌다 하나 · ③ 중국 모델이 싸고 강한 이유가 규제 '때문'이라는 역설 · ④ 한국이 가진 칼자루(HBM)와 약점(중국 팹)이 동시에 무엇인지.</p>
+  </div>
+
+  <div class="cards cols-3">
+    <div class="card"><h4>🧩 세 명의 플레이어</h4><p><span class="tag t-west">미국·동맹</span> 규제로 길목을 잠근다 · <span class="tag t-china">중국</span> 우회·국산화·오픈소스로 반격 · <span class="tag t-korea">한국</span> 메모리 길목을 쥔 채 양쪽에 노출</p></div>
+    <div class="card"><h4>⚙️ 세 개의 전선</h4><p>① 첨단 칩·장비 수출규제 ② 오픈웨이트 모델 경쟁 ③ HBM·파운드리 공급망 재편. 셋은 한 몸처럼 맞물려 있습니다.</p></div>
+    <div class="card"><h4>📐 읽는 법</h4><p>모듈 01→05 순서대로 보면 '기초 논리 → 정책 → 반격 → 함의'로 쌓입니다. 마지막 모듈에 자가진단 체크리스트와 용어집이 있습니다.</p></div>
+  </div>
+
+  <h3>먼저 머릿속에 그릴 '한 장의 그림'</h3>
+  <p class="body">아래 공급망 지도가 이 자료 전체의 뼈대입니다. 모듈 01에서 직접 눌러보며 익히게 됩니다 — 왼쪽(장비)일수록 미국·동맹이 강하게 틀어쥐고, 오른쪽(완성된 칩·모델)으로 갈수록 통제가 새어 나갑니다.</p>
+  <div class="insight west">
+    <div class="lbl">핵심 직관</div>
+    <p>규제는 <b>'무거워서 옮기기 힘든 것'(장비·EUV 노광기)</b>엔 잘 먹히고, <b>'작고 숨기기 쉬운 것'(칩·소프트웨어·모델 가중치)</b>엔 잘 안 먹힙니다. 이 비대칭이 모든 이야기의 출발점입니다.</p>
+  </div>
+</section>
+
+<!-- ===== MODULE 1 ===== -->
+<section class="panel" id="m1" role="tabpanel">
+  <div class="mod-head">
+    <div class="mod-kicker">Module 01 — 토대</div>
+    <h2>왜 '연산'이 권력이고, 공급망 어디에 길목이 있나</h2>
+    <p>프론티어 AI 모델 한 개를 훈련하는 데는 수만 장의 첨단 가속기와 수개월의 연산이 듭니다. 그 가속기를 만드는 사슬은 길고, <b>각 단계마다 대체 불가능한 독점 지점(chokepoint)</b>이 박혀 있습니다. 노드를 눌러 누가 무엇을 쥐고 있는지 확인하세요.</p>
+  </div>
+
+  <div class="mapwrap">
+    <div class="maptitle">AI 연산 공급망 · 길목 지도 — 노드를 클릭</div>
+    <div class="pipeline" id="pipeline">
+      <div class="stage"><button class="node" data-node="tools" aria-pressed="true"><div class="icon">🔬</div><div class="name">노광장비<br>(EUV)</div><div class="holder">NL · ASML</div><div class="choke hi"></div></button></div>
+      <div class="stage"><button class="node" data-node="sme"><div class="icon">🏭</div><div class="name">제조장비<br>(SME)</div><div class="holder">US·JP·NL</div><div class="choke hi"></div></button></div>
+      <div class="stage"><button class="node" data-node="fab"><div class="icon">🧱</div><div class="name">파운드리<br>(공정)</div><div class="holder">TW · TSMC</div><div class="choke mid"></div></button></div>
+      <div class="stage"><button class="node" data-node="gpu"><div class="icon">🟩</div><div class="name">AI 가속기<br>(GPU)</div><div class="holder">US · Nvidia</div><div class="choke mid"></div></button></div>
+      <div class="stage"><button class="node" data-node="hbm"><div class="icon">📚</div><div class="name">HBM<br>(메모리)</div><div class="holder">KR · SK·삼성</div><div class="choke mid"></div></button></div>
+      <div class="stage"><button class="node" data-node="model"><div class="icon">🧠</div><div class="name">학습·모델<br>(연산)</div><div class="holder">데이터센터</div><div class="choke lo"></div></button></div>
+    </div>
+    <div class="mapdetail" id="mapdetail"></div>
+    <div class="legend">
+      <span><i class="choke hi" style="opacity:1"></i> 규제가 강하게 무는 지점</span>
+      <span><i class="choke mid" style="opacity:1"></i> 부분 통제·우회 가능</span>
+      <span><i class="choke lo" style="opacity:1"></i> 통제가 거의 새는 지점</span>
+    </div>
+  </div>
+
+  <h3>왜 장비는 막히고 칩은 새는가</h3>
+  <p class="body">반도체 <b>제조장비</b>는 소량 생산되고, 무겁고, 설치·유지보수에 원 제조사의 기술 인력이 계속 필요합니다. 그래서 국경을 넘는 순간 추적·차단이 비교적 쉽습니다. 반면 <b>완성된 칩</b>은 수백만 개씩 찍혀 나오고 손바닥만 해 밀반입이 쉽고, <b>설계 소프트웨어와 모델 가중치</b>는 사실상 파일이라 국경을 그냥 넘어갑니다.</p>
+  <div class="insight">
+    <div class="lbl">그래서 미국의 전략은</div>
+    <p>'가장 막기 쉬운 길목'인 <b>EUV 노광기와 첨단 제조장비</b>를 동맹(네덜란드 ASML, 일본)과 함께 잠그는 데 집중해 왔습니다. 칩 자체보다 '칩을 만드는 능력'을 끊는 것이 더 오래가는 봉쇄이기 때문입니다.</p>
+  </div>
+</section>
+
+<!-- ===== MODULE 2 ===== -->
+<section class="panel" id="m2" role="tabpanel">
+  <div class="mod-head">
+    <div class="mod-kicker">Module 02 — 정책</div>
+    <h2>수출규제: 깔끔한 봉쇄에서 '혼란스러운 관리'로</h2>
+    <p>2022년의 단호한 봉쇄로 시작된 규제는 2026년 들어 <b>풀었다 조였다를 반복하는 복잡한 관리 체제</b>로 변했습니다. 무역협상·의회 매파·국가안보가 서로 당기면서 생긴 모순입니다. 시계열로 보면 흐름이 보입니다.</p>
+  </div>
+
+  <h3>규제의 전개 — 강화의 시대 (2022–2025)</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="date">2022.10</div><div class="ti">BIS, 첫 대규모 통제 발효</div><div class="td">일정 성능 이상 AI 칩·제조장비의 대중국 수출 차단. 명분은 군사 전용·감시 우려. AI 칩은 '거부 추정(presumption of denial)' 원칙.</div></div>
+    <div class="tl-item"><div class="date">2023–2024</div><div class="ti">통제 강화 + 동맹 동조</div><div class="td">2023.10, 2024.12 두 차례 강화. 네덜란드·일본도 외교적 조율로 동참 — 칩과 기술 이전을 함께 제한.</div></div>
+    <div class="tl-item"><div class="date">우회 1</div><div class="ti">엔비디아의 'H20' — 규제선 아래로 맞춤 설계</div><div class="td">엔비디아는 통제 기준 바로 아래에 맞춘 중국 전용 칩을 만들어 한동안 합법적으로 판매. 알리바바·바이트댄스·텐센트가 대량 구매.</div></div>
+    <div class="tl-item"><div class="date">2025.03</div><div class="ti">트럼프 행정부, 추가 제재</div><div class="td">수십 개 중국 기업을 블랙리스트(Entity List)에 추가.</div></div>
+  </div>
+
+  <h3>2026년의 반전 — '관리된 양분화'</h3>
+  <div class="timeline">
+    <div class="tl-item reverse"><div class="date">2025.12.08</div><div class="ti">트럼프, H200 대중국 판매 허용 발표</div><div class="td">금지됐던 상위 칩(H200, AMD MI325X급)의 길을 여는 중대한 완화. 무역협상·방중을 앞둔 정치적 결정.</div></div>
+    <div class="tl-item reverse"><div class="date">2026.01.13–15</div><div class="ti">BIS, '거부 추정' → '사안별 심사'로 전환</div><div class="td">조건부 허가 체제. 단, 미국 시장에 이미 팔리는 칩이어야 하고, 대중국 물량이 대미 출하의 50%를 넘으면 안 되는 등 까다로운 조건.</div></div>
+    <div class="tl-item reverse"><div class="date">2026.01.14</div><div class="ti">동일 성능 칩에 25% 관세</div><div class="td">무역확장법 232조 조사 종료와 함께 즉시 부과 — 완화와 과세가 동시에.</div></div>
+    <div class="tl-item"><div class="date">2026.01.22</div><div class="ti">의회 매파의 반격 — AI OVERWATCH Act</div><div class="td">칩 수출 허가권을 상무부에서 의회로 가져오려는 법안이 위원회 통과. '행정부가 너무 푼다'는 견제.</div></div>
+    <div class="tl-item"><div class="date">2026.06.01</div><div class="ti">BIS, '허점' 차단 명확화</div><div class="td">중국에 본사·모회사를 둔 기업은 <b>중국 밖 자회사</b>라도 허가 필요. 최상위 블랙웰(Blackwell) GPU는 여전히 금지.</div></div>
+  </div>
+
+  <div class="insight west">
+    <div class="lbl">2026년 체제를 한 줄로</div>
+    <p>"깨끗한 단절이 아니라 <b>의도적으로 격차를 벌리는 관리</b>." 행정부는 협상용으로 느슨하게, 의회는 안보용으로 빡빡하게 — 그 사이에서 규제는 복잡·모순·수시 변동이 됐습니다. 기업엔 <b>상시적 규제 리스크 프리미엄</b>이 붙었습니다.</p>
+  </div>
+</section>
+
+<!-- ===== MODULE 3 ===== -->
+<section class="panel" id="m3" role="tabpanel">
+  <div class="mod-head">
+    <div class="mod-kicker">Module 03 — 반격</div>
+    <h2>중국의 대응: 국산 칩 + '효율로 뚫기'의 역설</h2>
+    <p>규제는 중국을 멈추기보다 <b>두 방향의 총력전</b>을 촉발했습니다. ① 하드웨어 자립(국산 칩·팹), ② 부족한 칩을 <b>소프트웨어 효율</b>로 메우는 모델 혁신. 두 번째가 오픈웨이트 강세의 뿌리입니다.</p>
+  </div>
+
+  <h3>① 하드웨어 자립 — 더디지만 전진</h3>
+  <div class="cards cols-2">
+    <div class="card"><h4>🧱 SMIC <span class="tag t-china">파운드리</span></h4><p>구형 DUV 장비의 다중 패터닝으로 5nm급에 도전. 다만 수율↓·비용↑·반복 속도↓의 한계가 뚜렷하고 5nm 양산은 지연.</p></div>
+    <div class="card"><h4>🟩 화웨이 Ascend <span class="tag t-china">AI 칩</span></h4><p>엔비디아 대안으로 자체 AI 칩 생태계 구축. 일부 중국 프론티어 모델은 <b>Ascend 칩만으로</b> 훈련됨(엔비디아 0장).</p></div>
+  </div>
+  <div class="insight china">
+    <div class="lbl">냉정한 현실 점검</div>
+    <p>그래도 격차는 큽니다. 중국의 첨단 칩 생산능력은 2026년 미국의 <b>약 1–2% 수준</b>으로 추정되고, 가용 연산 우위는 미국이 <b>수십 배(21–49×)</b>로 평가됩니다. 자립은 '추격'이지 '역전'이 아닙니다.</p>
+  </div>
+
+  <h3>② 효율로 뚫기 — 규제가 낳은 역설</h3>
+  <p class="body">최상급 GPU를 못 구하니, 중국 연구소들은 <b>같은 칩으로 더 많은 성능을 짜내는 법</b>(희소 MoE 구조, 저비용 학습, 양자화)에 매달렸습니다. 그 제약이 오히려 <b>업계 전체가 쓰는 효율 혁신</b>을 낳았고 — 2025년 1월 'DeepSeek 쇼크'(저비용으로 최상위급 성능)가 글로벌 증시를 흔든 사건이 상징적입니다.</p>
+  <div class="insight">
+    <div class="lbl">역설의 핵심</div>
+    <p>봉쇄가 <b>중국을 '효율 챔피언'으로 단련</b>시켰습니다. 부족한 자원이 강제한 절약이, 5–35배 싼 모델 가격이라는 무기로 돌아왔습니다.</p>
+  </div>
+</section>
+
+<!-- ===== MODULE 4 ===== -->
+<section class="panel" id="m4" role="tabpanel">
+  <div class="mod-head">
+    <div class="mod-kicker">Module 04 — 새로운 전선</div>
+    <h2>오픈웨이트 모델: 왜 이것이 '지정학적 무기'인가</h2>
+    <p><b>오픈웨이트(open-weight)</b>란 모델의 학습된 가중치 파일을 공개해 <b>누구나 내려받아 자기 서버에서 돌릴 수 있게</b> 한 것입니다. 'API로 빌려 쓰는' 폐쇄형(OpenAI·Anthropic·Google 등)과 근본적으로 다릅니다. 이 차이가 곧 전략적 지렛대입니다.</p>
+  </div>
+
+  <h3>2026 오픈웨이트 지형 — 중국이 상위권을 점령</h3>
+  <p class="body">현재 오픈웨이트 상위 5위 중 4개가 중국 모델입니다. 폐쇄형 서구 최상위와의 격차는 약 <b>6–9점</b>까지 좁혀졌고(예상보다 빠른 추격), 가격은 비교 불가하게 쌉니다.</p>
+  <div class="lb">
+    <div class="lb-row head"><div class="rk">#</div><div>모델 / 연구소</div><div class="mk">특징</div><div>입력가/M</div><div>비고</div></div>
+    <div class="lb-row"><div class="rk">1</div><div class="lab">DeepSeek V4 Pro<small>DeepSeek · 하이플라이어</small></div><div class="mk">1.6T MoE · 100만 토큰 맥락</div><div class="px">$0.44</div><div class="nt"><span class="flag">CN</span>최저가권·코딩 강세</div></div>
+    <div class="lb-row"><div class="rk">2</div><div class="lab">GLM-5.1 / 5.2<small>Zhipu (Z.ai)</small></div><div class="mk">에이전트 코딩 SOTA급</div><div class="px">—</div><div class="nt"><span class="flag">CN</span>화웨이 Ascend로만 학습</div></div>
+    <div class="lb-row"><div class="rk">3</div><div class="lab">Kimi K2.6<small>Moonshot AI</small></div><div class="mk">최대 300개 서브에이전트 군집</div><div class="px">$0.60</div><div class="nt"><span class="flag">CN</span>에이전트 작업 1위권</div></div>
+    <div class="lb-row"><div class="rk">4</div><div class="lab">Qwen 3.5 / 3.6<small>Alibaba</small></div><div class="mk">0.5B~397B, 다국어(한·중·일) 최강</div><div class="px">낮음</div><div class="nt"><span class="flag">CN</span>세계 최다 다운로드 계열</div></div>
+    <div class="lb-row"><div class="rk">5</div><div class="lab">서구 폐쇄형 프론티어<small>OpenAI · Anthropic · Google</small></div><div class="mk">절대 성능 최상위 유지</div><div class="px">$10+</div><div class="nt">가중치 비공개 · 고가</div></div>
+  </div>
+
+  <h3>왜 '무기'인가 — 네 가지 지렛대</h3>
+  <div class="cards cols-2">
+    <div class="card"><h4>📡 표준·생태계 장악</h4><p>전 세계 개발자가 무료로 깔아 쓰면 그 모델이 사실상 '기본값'이 됩니다. 표준을 쥔 쪽이 다음 세대 규칙을 정합니다.</p></div>
+    <div class="card"><h4>💸 마진 붕괴 유도</h4><p>5–35배 싼 오픈 모델이 서구 폐쇄형의 비싼 API 마진을 압박합니다. '가격으로 무력화'하는 전략.</p></div>
+    <div class="card"><h4>🔒 데이터 주권 소구</h4><p>가중치를 내려받아 자체 서버에서 돌리면 데이터가 밖으로 안 나갑니다. 금융·의료·국방, 신흥국이 환영하는 지점.</p></div>
+    <div class="card"><h4>🌏 소프트파워·우회</h4><p>칩 수출이 막혀도 '모델'은 파일이라 국경을 넘습니다. 아시아·신흥시장에서 중국 스택 채택이 확산.</p></div>
+  </div>
+  <div class="insight china">
+    <div class="lbl">하지만 그늘도</div>
+    <p>중국 오픈 모델 다수는 <b>정치적으로 민감한 주제에 하드코딩된 검열</b>이 들어 있고, 일부 소비자 앱은 데이터 우려로 여러 나라(한국 포함) 정부기기에서 차단됐습니다. '열렸다'는 것이 '중립적'이라는 뜻은 아닙니다.</p>
+  </div>
+</section>
+
+<!-- ===== MODULE 5 ===== -->
+<section class="panel" id="m5" role="tabpanel">
+  <div class="mod-head">
+    <div class="mod-kicker">Module 05 — 한국·투자 렌즈</div>
+    <h2>한국: 칼자루(HBM)와 칼날(중국 팹)을 동시에 쥔 위치</h2>
+    <p>모든 프론티어 GPU는 한국이 사실상 지배하는 <b>HBM(고대역폭 메모리)</b>을 필요로 합니다. 한국은 이 길목으로 막대한 레버리지를 갖지만, 동시에 중국 내 공장과 메모리 집중도라는 양날의 노출을 안고 있습니다.</p>
+  </div>
+
+  <h3>왜 HBM이 'AI의 진짜 길목'인가</h3>
+  <p class="body"><b>HBM</b>은 GPU 바로 옆에 쌓아 붙이는 적층 D램으로, GPU가 데이터를 얼마나 빨리 먹느냐(대역폭)를 결정합니다. 연산 코어가 아무리 빨라도 메모리가 못 따라오면 병목이 됩니다. 그래서 HBM은 <b>GPU 출하량을 사실상 좌우하는 관문</b>입니다.</p>
+  <div class="cards cols-3">
+    <div class="card"><h4>📚 SK하이닉스 <span class="tag t-korea">선두</span></h4><p>1Q26 HBM 점유율 ~58%, 세계 최초 HBM4(2026.1), 엔비디아 차세대 Rubin 물량의 ~70% 목표. 6월 HBM4E 12단 샘플 조기 출하.</p></div>
+    <div class="card"><h4>🏛️ 삼성전자 <span class="tag t-korea">추격</span></h4><p>HBM4 엔비디아 인증 진행, AMD MI455X·구글 TPU 물량 확보. Computex 2026서 HBM5 공개. 메모리 외 파운드리·완제품으로 위험 분산.</p></div>
+    <div class="card"><h4>📈 메모리 슈퍼사이클 <span class="tag t-korea">거시</span></h4><p>BofA가 2026년을 "1990년대급 호황"으로 규정 — D램 매출 +51%, ASP +33% 전망. 메모리 시장 4,400억 달러 돌파 추정.</p></div>
+  </div>
+
+  <h3>그러나 — 한국이 안은 두 가지 약점</h3>
+  <div class="insight china">
+    <div class="lbl">노출 1 · 중국 팹의 지위 변화</div>
+    <p>TSMC·삼성·SK하이닉스의 중국 공장은 그간 <b>VEU(검증된 최종사용자)</b> 지위로 미국 장비를 개별 허가 없이 받았습니다. 이 자동 면제가 <b>'연 단위 개별 허가'로 바뀌며</b>, 중국에서 팹을 돌리던 안정적 시대가 끝났습니다.</p>
+  </div>
+  <div class="insight china">
+    <div class="lbl">노출 2 · 집중도 리스크</div>
+    <p>SK하이닉스는 메모리 단일 사업 의존도가 높아 <b>AI 투자 둔화에 그만큼 더 취약</b>합니다. 삼성은 사업 다각화로 헤지되지만 HBM 선두는 놓친 상태 — 안정 vs 순수 성장의 전형적 선택.</p>
+  </div>
+
+  <h3>투자·전략 관점 — 무엇을 추적할 것인가</h3>
+  <div class="scenario">
+    <div class="sc-toggle" role="tablist" aria-label="규제 시나리오">
+      <button class="tight" aria-selected="true"  data-sc="tight">시나리오 A · 규제 재강화</button>
+      <button class="loose" aria-selected="false" data-sc="loose">시나리오 B · 완화 지속</button>
+    </div>
+    <div class="sc-body" id="scBody"></div>
+  </div>
+  <div class="insight">
+    <div class="lbl">투자 렌즈 요약 (조언 아님 · 판단 보조)</div>
+    <p>'양분화'는 <b>일시적 정책이 아니라 구조적 재편</b>입니다. 중국 매출 비중이 큰 기업엔 <b>경기적이 아닌 영구적 규제 프리미엄</b>이 붙습니다. 추적 변수: ① 의회 입법(AI OVERWATCH 등) ② 집행 강도(협상 카드로 쓰임) ③ 중국 보복(희토류·갈륨·게르마늄) ④ HBM 세대 전환(HBM4→4E→5) 승자.</p>
+  </div>
+</section>
+
+<!-- ===== MODULE 6 ===== -->
+<section class="panel" id="m6" role="tabpanel">
+  <div class="mod-head">
+    <div class="mod-kicker">Module ▢ — 정착시키기</div>
+    <h2>자가진단 체크리스트 &amp; 핵심 용어</h2>
+    <p>각 항목을 눌러 스스로 답해 보세요. 막히면 펼쳐지는 정답으로 확인합니다. (진행 상태는 이 세션 동안만 유지됩니다.)</p>
+  </div>
+
+  <div class="progress">이해도 <b><span id="chkCount">0</span> / 6</b> 확인
+    <div class="progbar"><i id="progFill"></i></div>
+  </div>
+  <div class="checklist" id="checklist">
+    <div class="chk" data-on="0"><div class="box"></div><div class="txt"><div class="q">Q1. 왜 첨단 칩이 '국가안보 사안'이 되었나?</div><div class="a">A. AI 모델 훈련은 막대한 연산을 요구하고, 군사·감시·R&D 우위가 거기서 나오기 때문. 칩이 곧 AI 속도이고, AI 속도가 곧 군사·경제 우위로 연결된다고 보기 때문.</div></div></div>
+    <div class="chk" data-on="0"><div class="box"></div><div class="txt"><div class="q">Q2. 규제는 왜 칩보다 '장비'에 더 잘 먹히나?</div><div class="a">A. 장비(EUV·SME)는 소량·고중량·유지보수 의존이라 추적·차단이 쉽지만, 칩은 작고 대량이라 밀반입이 쉽고 모델 가중치는 파일이라 국경을 그냥 넘는다.</div></div></div>
+    <div class="chk" data-on="0"><div class="box"></div><div class="txt"><div class="q">Q3. 2026년 규제가 '풀렸다 조였다' 하는 이유는?</div><div class="a">A. 행정부(무역협상용 완화: H200 허용·사안별 심사)와 의회 매파(안보용 강화: OVERWATCH Act)가 반대로 당기며, 동시에 25% 관세·허점 차단이 겹쳤기 때문. = '관리된 양분화'.</div></div></div>
+    <div class="chk" data-on="0"><div class="box"></div><div class="txt"><div class="q">Q4. 중국 오픈 모델이 싸고 강한 게 규제 '덕분'이라는 역설?</div><div class="a">A. 최상급 GPU를 못 구하니 효율(희소 MoE·저비용 학습)에 집중 → 같은 칩으로 더 많은 성능. 제약이 효율 혁신을 낳아 5–35배 싼 가격 경쟁력으로 돌아왔다.</div></div></div>
+    <div class="chk" data-on="0"><div class="box"></div><div class="txt"><div class="q">Q5. 오픈웨이트가 왜 '지정학적 무기'인가?</div><div class="a">A. 표준·생태계 장악, 서구 폐쇄형의 고마진 압박, 데이터 주권 소구, 칩 봉쇄를 우회하는 소프트파워(파일은 국경을 넘는다). 단, 검열 하드코딩이라는 그늘도 있다.</div></div></div>
+    <div class="chk" data-on="0"><div class="box"></div><div class="txt"><div class="q">Q6. 한국의 칼자루와 약점은 각각 무엇?</div><div class="a">A. 칼자루 = HBM(모든 프론티어 GPU의 관문, SK하이닉스 ~58%). 약점 = 중국 팹의 VEU→연 단위 허가 전환, 그리고 메모리 집중도(SK)·HBM 후발(삼성)의 노출.</div></div></div>
+  </div>
+
+  <h3>핵심 용어집</h3>
+  <div class="gloss">
+    <dl><dt>오픈웨이트 <span>open-weight</span></dt><dd>학습된 모델 가중치를 공개해 누구나 내려받아 자기 인프라에서 실행·미세조정할 수 있게 한 모델. API 의존이 없어 데이터 주권에 유리.</dd></dl>
+    <dl><dt>HBM <span>고대역폭 메모리</span></dt><dd>GPU 옆에 적층하는 D램. 대역폭이 AI 학습 속도의 병목을 좌우해 'GPU 출하의 관문' 역할. 한국이 사실상 지배.</dd></dl>
+    <dl><dt>EUV <span>극자외선 노광</span></dt><dd>최첨단 칩 회로를 새기는 장비. ASML(네덜란드)이 독점 — 공급망 최대 길목. 규제가 가장 강하게 무는 지점.</dd></dl>
+    <dl><dt>BIS <span>美 산업안보국</span></dt><dd>상무부 산하. 수출 허가·통제를 집행하는 핵심 기관. 거부 추정→사안별 심사 전환의 주체.</dd></dl>
+    <dl><dt>VEU <span>검증된 최종사용자</span></dt><dd>건별 허가 없이 통제 장비를 받을 수 있는 특례 지위. 한국 기업의 중국 팹이 누리다 '연 단위 허가'로 전환됨.</dd></dl>
+    <dl><dt>MoE <span>전문가 혼합</span></dt><dd>전체 파라미터 중 일부만 토큰마다 활성화하는 구조. 연산·비용을 줄여 '효율로 뚫기'의 기술적 토대.</dd></dl>
+    <dl><dt>양분화 <span>bifurcation</span></dt><dd>미·중이 칩·아키텍처·AI 인프라를 각자 독립 구축하며 두 개의 호환 안 되는 생태계로 갈라지는 구조적 흐름.</dd></dl>
+    <dl><dt>Entity List <span>블랙리스트</span></dt><dd>미국이 거래를 제한하는 기업 명단. 등재되면 미국 기술·부품 접근이 막힘.</dd></dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    이 자료는 <b>2026년 6월 기준</b> 공개 보도·기관 자료를 종합한 학습용 정리입니다. 수출규제와 모델 순위는 주 단위로 바뀌므로 의사결정 전 최신 1차 자료(BIS 고시, 기업 공시, 벤치마크 리더보드) 재확인을 권합니다.<br>
+    <b>투자 조언이 아닙니다</b> — 종목·자산 판단의 책임은 본인에게 있습니다. · 출처 계열: Al Jazeera, CSIS, CFR, Congress.gov, Morgan Lewis, BenchLM, SK하이닉스 뉴스룸, Counterpoint, BofA 등.
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---- tab switching ---- */
+  const tabs=document.querySelectorAll('.tabbtn');
+  const panels=document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-selected','false'));
+    panels.forEach(p=>p.classList.remove('active'));
+    t.setAttribute('aria-selected','true');
+    document.getElementById(t.dataset.tab).classList.add('active');
+    window.scrollTo({top:document.querySelector('.modnav').offsetTop-60,behavior:'smooth'});
+  }));
+
+  /* ---- chokepoint map ---- */
+  const NODE={
+    tools:{n:'EUV 노광장비',c:'hi',w:'규제가 강하게 무는 지점',t:'t-west',
+      d:'최첨단 칩 회로를 새기는 핵심 장비. <b>네덜란드 ASML이 사실상 독점</b>합니다. 중국엔 국산 대체재가 없어 공급망 최대 길목 — 미국이 동맹과 함께 가장 강하게 차단하는 지점입니다. 다만 구형 DUV 장비 수출은 계속 흘러간다는 비판도 있습니다.'},
+    sme:{n:'반도체 제조장비(SME)',c:'hi',w:'규제가 강하게 무는 지점',t:'t-west',
+      d:'증착·식각 등 칩 제조 전반의 장비. 미국·일본·네덜란드가 핵심을 쥡니다. 무겁고 유지보수에 원 제조사 인력이 필요해 <b>추적·차단이 쉬운</b> 길목 — 의회 일각은 기업별이 아닌 <b>국가 단위 전면 금지</b>를 주장합니다.'},
+    fab:{n:'파운드리 (제조 공정)',c:'mid',w:'부분 통제 · 우회 가능',t:'t-china',
+      d:'설계를 실제 칩으로 찍는 공장. <b>대만 TSMC</b>가 첨단 공정을 지배합니다. 중국 SMIC는 구형 장비의 다중 패터닝으로 5nm급에 도전하나 수율·비용·속도 한계가 큽니다. 화홍(Hua Hong)이 7nm 준비 중이라는 보도도.'},
+    gpu:{n:'AI 가속기 (GPU)',c:'mid',w:'부분 통제 · 우회 가능',t:'t-china',
+      d:'AI 연산의 심장. <b>엔비디아</b>가 지배하나, 규제선 아래 맞춤칩(H20)→H200 허용→25% 관세로 정책이 출렁였습니다. 엔비디아의 중국 점유율은 ~90%에서 ~50%로 하락 — 화웨이 Ascend 등 국산 대안이 빈자리를 메우는 중.'},
+    hbm:{n:'HBM (고대역폭 메모리)',c:'mid',w:'한국이 쥔 길목',t:'t-korea',
+      d:'GPU 옆에 적층해 데이터 공급 속도를 좌우하는 메모리. <b>한국(SK하이닉스·삼성)이 사실상 지배</b>합니다. 모든 프론티어 GPU가 HBM을 필요로 해 — 사실상 GPU 출하량을 좌우하는 또 하나의 관문. 한국 레버리지의 원천.'},
+    model:{n:'학습 · 모델 (연산)',c:'lo',w:'통제가 거의 새는 지점',t:'t-china',
+      d:'칩으로 모델을 훈련하고, 그 결과물인 <b>가중치는 사실상 파일</b>입니다. 오픈웨이트로 공개되면 국경을 그냥 넘습니다 — 칩을 막아도 모델은 못 막는 비대칭. 중국이 오픈소스 전략으로 파고드는 바로 그 지점.'}
+  };
+  const detail=document.getElementById('mapdetail');
+  const nodes=document.querySelectorAll('.node');
+  function showNode(key){
+    const o=NODE[key];
+    detail.innerHTML='<div class="dh"><span class="name">'+o.n+'</span><span class="chip '+o.t+'">'+o.w+'</span></div><p>'+o.d+'</p>';
+    nodes.forEach(n=>n.setAttribute('aria-pressed', n.dataset.node===key?'true':'false'));
+  }
+  nodes.forEach(n=>n.addEventListener('click',()=>showNode(n.dataset.node)));
+  showNode('tools');
+
+  /* ---- scenario toggle ---- */
+  const SC={
+    tight:'<b>규제가 다시 강해지면</b> (의회 매파 우세 · 협상 결렬 시)<ul>'+
+      '<li>중국 매출 비중 큰 칩·장비 기업의 밸류에이션 압박 확대</li>'+
+      '<li>중국의 보복 가속 — 희토류·갈륨·게르마늄 수출 제한 카드</li>'+
+      '<li>중국 국산화·오픈웨이트 가속 → 장기적으로 서구 생태계 이탈 심화</li>'+
+      '<li>한국 중국 팹의 장비 도입 차질 리스크 ↑</li></ul>',
+    loose:'<b>완화가 지속되면</b> (무역협상 우선 · H200급 유입)<ul>'+
+      '<li>단기 칩 수요·실적엔 우호적, 엔비디아 등 중국 매출 회복</li>'+
+      '<li>그러나 중국 데이터센터 연산량 급증 → 안보 우려·역풍 재점화 소지</li>'+
+      '<li>HBM 수요 동반 확대 — 한국 메모리엔 양방향 수혜</li>'+
+      '<li>정책 되돌림(re-tightening) 위험은 상존 → 프리미엄은 안 사라짐</li></ul>'
+  };
+  const scBody=document.getElementById('scBody');
+  const scBtns=document.querySelectorAll('.sc-toggle button');
+  function showSc(k){scBody.innerHTML=SC[k];scBtns.forEach(b=>b.setAttribute('aria-selected',b.dataset.sc===k?'true':'false'));}
+  scBtns.forEach(b=>b.addEventListener('click',()=>showSc(b.dataset.sc)));
+  showSc('tight');
+
+  /* ---- checklist (in-memory) ---- */
+  const chks=document.querySelectorAll('.chk');
+  const cnt=document.getElementById('chkCount');
+  const fill=document.getElementById('progFill');
+  function refresh(){
+    let n=0;chks.forEach(c=>{if(c.dataset.on==='1')n++;});
+    cnt.textContent=n;fill.style.width=(n/chks.length*100)+'%';
+  }
+  chks.forEach(c=>c.addEventListener('click',()=>{
+    c.dataset.on=c.dataset.on==='1'?'0':'1';refresh();
+  }));
+  refresh();
+})();
+</script>
+</body>
+</html>
